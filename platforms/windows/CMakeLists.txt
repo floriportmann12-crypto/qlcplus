@@ -4,7 +4,7 @@ project(windows)
 if (DEFINED $ENV{MSYSTEM_CARCH} AND $ENV{MSYSTEM_CARCH} STREQUAL "i686")
     set(SYS_LIBS_PATH $ENV{SystemDrive}/msys64/ucrt64/bin)
 else()
-    set(SYS_LIBS_PATH $ENV{SystemDrive}/msys64/mingw64/bin)
+    set(SYS_LIBS_PATH $ENV{SystemDrive}/msys64/ucrt64/bin)
 endif()
 
 function(copy_system_library target libname)
