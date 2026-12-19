@@ -118,7 +118,7 @@ jobs:
           modules: 'qt3d qtimageformats qtmultimedia qtserialport qtwebsockets'
 
       - name: Install matching MinGW compiler (Windows v5)
-        if: runner.os == 'Windows' && matrix.task == 'build-v5'
+        if: runner.os == 'Windows' && endsWith(matrix.task, 'v5')
         uses: jurplel/install-qt-action@v4
         with:
           version: '6.10.2'
