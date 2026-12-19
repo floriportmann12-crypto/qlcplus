@@ -117,6 +117,15 @@ jobs:
           dir: ${{ env.QT_INSTALL_DIR }}
           modules: 'qt3d qtimageformats qtmultimedia qtserialport qtwebsockets'
 
+      - name: Install matching MinGW compiler (Windows v5)
+        if: runner.os == 'Windows' && matrix.task == 'build-v5'
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.10.2'
+          dir: ${{ github.workspace }}/qt
+          tools: 'tools_mingw1310,qt.tools.win64_mingw1310'
+          no-qt-binaries: true
+
       - name: Install python-lxml for fixtures-tool # with the now-registered aqt python
         run: pip install lxml
 
