@@ -386,6 +386,14 @@ jobs:
           echo "pwd:"
           pwd
           echo "CXX:"
+          echo "CLANG:"
+          command -v clang++
+          clang++ --version
+          echo "GCC:"
+          command -v g++
+          g++ --version
+          echo "MSYSTEM:"
+          echo "$MSYSTEM"
           which ${CXX} || true
           ${CXX} -v || true
           echo "cmake:"
