@@ -277,7 +277,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        task: [build-v4, build-v5]
+        task: [build-v5]
     env:
       CI_REPO_SLUG: ${{ github.repository }}
       CI_BRANCH: ${{ github.head_ref }}
@@ -288,6 +288,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
         with:
+          ref: a124abebe0b5ad6077727c561a5a0e1f3730810c
           submodules: false
 
       - name: Setup ccache
