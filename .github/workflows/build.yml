@@ -467,8 +467,7 @@ jobs:
           ./translate.sh release qmlui
           cp *.qm /c/qlcplus
           cd /c/qlcplus
-          ${{ env.QTDIR }}/bin/windeployqt --no-compiler-runtime --qmldir $SRC_DIR/qmlui/qml qlcplus5.exe qlcplusengine.dll plugins/dmxusb.dll
-
+          "$QT_ROOT_DIR/bin/windeployqt.exe" --no-compiler-runtime --qmldir "$SRC_DIR/qmlui/qml" qlcplus5.exe qlcplusengine.dll plugins/dmxusb.dll
       - name: Build installation package
         shell: msys2 {0}
         run: |
